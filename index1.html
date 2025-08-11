@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng sinh nhật</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #000000, #1a001a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+    .heart {
+        position: absolute;
+        animation: fall linear forwards;
+        opacity: 0.9;
+        will-change: transform, opacity;
+    }
+    @keyframes fall {
+        0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        100% { transform: translate(var(--x), 100vh) rotate(720deg); opacity: 0; }
+    }
+    .message {
+        font-size: 28px;
+        text-align: center;
+        display: none;
+        max-width: 80%;
+        line-height: 1.5;
+        animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<div class="message">
+    💞💞💞<br>
+    Chúc mừng sinh nhật cô công chúa nhỏ của tuii<br>
+    Chúc em ngày càng trưởng thành, xinh đẹp,<br>
+    hạnh phúc ngập tràn, càng ngày càng xinh xắn hơn,<br>
+    giỏi giang hơn nhaaaa 💞💞💞
+</div>
+
+<script>
+const colors = ['#ff4d4d', '#ff80bf', '#ffcc00', '#66ccff', '#cc99ff', '#ff66ff'];
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+
+    // Kích thước ngẫu nhiên
+    const size = Math.random() * 40 + 40;
+    heart.style.fontSize = size + 'px';
+
+    // Vị trí xuất phát
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.top = '-50px';
+
+    // Màu ngẫu nhiên
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    // Góc rơi ngẫu nhiên (mưa xiên)
+    const xMove = (Math.random() - 0.5) * 400 + 'px';
+    heart.style.setProperty('--x', xMove);
+
+    // Thời gian rơi ngẫu nhiên (tạo cảm giác tự nhiên)
+    const duration = Math.random() * 1.5 + 3; // 3–4.5s
+    heart.style.animationDuration = duration + 's';
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+
+// Mưa trái tim 5 giây
+let heartInterval = setInterval(createHeart, 60);
+setTimeout(() => {
+    clearInterval(heartInterval);
+    document.querySelector('.message').style.display = 'block';
+}, 5000);
+</script>
+
+</body>
+</html>
